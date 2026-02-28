@@ -22,10 +22,28 @@ pipeline {
 
     post {
         success {
-            echo 'Build Successful!'
+            emailext (
+                subject: "Jenkins Build SUCCESS: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """
+                <h2>Build Successful ✅</h2>
+                <p>Job Name: ${env.JOB_NAME}</p>
+                <p>Build Number: ${env.BUILD_NUMBER}</p>
+                <p>Build URL: ${env.BUILD_URL}</p>
+                """,
+                to: "marathesoham2004@gmail.com"
+            )
         }
+
         failure {
-            echo 'Build Failed!'
+            emailext (
+                subject: "Jenkins Build FAILED: ${env.JOB_NAME} #${env.BUILD_NUMBER}",
+                body: """
+                <h2>Build Failed ❌</h2>
+                <p>Check console output.</p>
+                <p>Build URL: ${env.BUILD_URL}</p>
+                """,
+                to: "marathesoham2004@gmail.com"
+            )
         }
     }
 }
