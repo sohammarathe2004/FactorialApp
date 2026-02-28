@@ -7,12 +7,6 @@ pipeline {
 
     stages {
 
-        stage('Checkout Code') {
-            steps {
-                git 'https://github.com/sohamarathe2004/FactorialApp.git'
-            }
-        }
-
         stage('Build') {
             steps {
                 bat 'mvn clean package'
