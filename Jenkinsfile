@@ -13,5 +13,10 @@ pipeline {
             }
         }
 
+        stage('Run App') {
+            steps {
+                bat 'java -cp target/FactorialApp-1.0-SNAPSHOT.jar com.example.App'
+            }
+        }
     }
 }
