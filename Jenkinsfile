@@ -2,7 +2,7 @@ pipeline {
     agent { label 'random-node' }
 
     tools {
-        maven 'Maven3'
+        maven 'Maven'
     }
 
     stages {
